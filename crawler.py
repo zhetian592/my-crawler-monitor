@@ -202,6 +202,7 @@ def load_sources_config() -> List[Dict]:
         {"url": "https://www.ntdtv.com/gb/instant-news.html", "time_window_hours": 24},
         {"url": "https://www.epochtimes.com/gb/instant-news.htm", "time_window_hours": 24},
         {"url": "https://x.com/whyyoutouzhele", "time_window_hours": 24},
+        {"url": "https://fanzei.net/", "time_window_hours": 24},
     ]
     if not os.path.exists(sources_file):
         logger.warning(f"{sources_file} 不存在，使用默认信源")
@@ -556,6 +557,8 @@ def url_to_rss(url: str, rsshub_instances: List[str]) -> Union[str, List[str], N
         return [f"{rsshub}/ntdtv/gb/instant-news.html", "https://www.ntdtv.com/gb/feed"]
     if "epochtimes.com" in url:
         return ["https://www.epochtimes.com/gb/feed", "https://feed.theepochtimes.com/china/feed"]
+    if "fanzei.net" in url:
+        return "https://fanzei.net/feed.xml"
     if "x.com/" in url:
         return None
     if "reuters.com/world/china" in url:
